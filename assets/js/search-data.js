@@ -25,7 +25,7 @@ ninja.data = [{
           },
         },{id: "nav-cv",
           title: "cv",
-          description: "Please refer to the pdf file.",
+          description: "Open the PDF for my full CV.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/cv/";
