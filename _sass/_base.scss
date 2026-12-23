@@ -264,6 +264,23 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+.about-bio {
+  font-size: 1.0625rem;
+}
+
+@media (min-width: 768px) {
+  .about-profile {
+    width: 20%;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .about-profile figure {
+    width: calc(100% * 2 / 3);
+    margin-inline: auto;
+  }
+}
+
 .post-description {
   margin-bottom: 2rem;
   font-size: 0.875rem;
