@@ -215,6 +215,43 @@ ul.task-list input[type="checkbox"] {
   margin-right: 1rem;
 }
 
+.profile-social .contact-icons {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.875rem;
+  line-height: 1;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--global-text-color);
+    transition: color 0.2s ease-in-out;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
+  }
+
+  // Academicons glyphs occupy less of the em square than Font Awesome icons.
+  .ai-google-scholar {
+    font-size: 1.3em;
+  }
+
+  img,
+  svg,
+  svg image {
+    width: 1em;
+    height: 1em;
+  }
+}
+
 @media (min-width: 576px) {
   .profile {
     width: 30%;
@@ -878,63 +915,6 @@ footer.sticky-bottom {
     }
     div.award.hidden.open {
       border-color: var(--global-highlight-color);
-    }
-  }
-
-  .profile-social {
-    margin-top: 0.75rem;
-    text-align: center;
-
-    .contact-icons {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 0.9rem;
-      line-height: 1;
-
-      a {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 3.6rem;
-        height: 3.6rem;
-        margin-right: 0;
-
-        img {
-          width: 3.2rem;
-          height: 3.2rem;
-          margin-bottom: 0;
-        }
-
-        svg {
-          width: 3.6rem;
-          height: 3.6rem;
-          margin-bottom: 0;
-
-          image {
-            width: 3.6rem;
-            height: 3.6rem;
-          }
-        }
-
-        i {
-          font-size: 3.2rem;
-          line-height: 1;
-        }
-
-        i::before {
-          color: var(--global-text-color);
-          transition-property: all 0.2s ease-in-out;
-        }
-
-        &:hover {
-          text-decoration: none;
-
-          i::before {
-            color: var(--global-theme-color);
-          }
-        }
-      }
     }
   }
 }
