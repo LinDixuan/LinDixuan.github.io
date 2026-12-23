@@ -68,6 +68,9 @@ layout: default
       {% include selected_papers.liquid %}
     {% endif %}
 
+    {% include affiliations.liquid title="Education" entries=site.data.resume.education %}
+    {% include affiliations.liquid title="Experience" entries=site.data.resume.work %}
+
     {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
       {% include newsletter.liquid center=true %}
     {% endif %}

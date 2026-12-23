@@ -1,4 +1,28 @@
 $(document).ready(function () {
+  const sectionLinks = $("#navbarNav .section-link");
+  sectionLinks.on("click", function () {
+    $("#navbarNav.show").collapse("hide");
+  });
+
+  if ($(".about-bio").length && sectionLinks.length) {
+    const about = $("#navbarNav .active .nav-link");
+    const currentLabel = about.find(".sr-only");
+    const updateSection = () => {
+      const reached = sectionLinks.filter(function () {
+        const heading = document.getElementById(this.hash.slice(1));
+        return heading && heading.getBoundingClientRect().top <= window.innerHeight / 3;
+      });
+      const current = reached.length ? reached.last() : about;
+      if (!current.parent().hasClass("active")) {
+        about.add(sectionLinks).parent().removeClass("active");
+        current.parent().addClass("active");
+        current.append(currentLabel);
+      }
+    };
+    $(window).on("scroll resize load", updateSection);
+    updateSection();
+  }
+
   // add toggle functionality to abstract, award and bibtex buttons
   $("a.abstract").click(function () {
     $(this).parent().parent().find(".abstract.hidden").toggleClass("open");

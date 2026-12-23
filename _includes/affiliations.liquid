@@ -1,0 +1,46 @@
+{% comment %}
+  University marks (stored locally)
+  https://daydreamer-f.github.io/assets/img/affiliations/penn.png
+  https://daydreamer-f.github.io/assets/img/affiliations/stanford.png
+  https://www.sysu.edu.cn/xxg/zdjj1.htm
+  https://commons.wikimedia.org/wiki/File:Tsinghua_University_Logo.svg
+{% endcomment %}
+{% if include.entries.size > 0 %}
+  {% assign section_id = include.title | slugify %}
+  <section class="affiliations" aria-labelledby="{{ section_id }}">
+    <h2 id="{{ section_id }}">{{ include.title }}</h2>
+    {% for entry in include.entries %}
+      <article class="affiliation">
+        <img
+          class="affiliation-logo"
+          src="{{ entry.logo | prepend: '/assets/img/affiliations/' | relative_url }}"
+          alt=""
+          width="76"
+          height="76"
+          loading="lazy"
+        >
+        <h3>
+          <a href="{{ entry.url }}">{{ entry.institution | default: entry.name | escape }}</a>
+        </h3>
+        <div class="affiliation-dates">
+          <time datetime="{{ entry.startDate }}">{{ entry.startDate | append: '-01' | date: '%b %Y' }}</time>
+          –
+          {% if entry.endDate %}
+            <time datetime="{{ entry.endDate }}">{{ entry.endDate | append: '-01' | date: '%b %Y' }}</time>
+          {% else %}
+            Present
+          {% endif %}
+        </div>
+        <div class="affiliation-location">{{ entry.location }}</div>
+        <div class="affiliation-details">
+          {% if entry.studyType %}
+            {{ entry.studyType }}
+          {% else %}
+            {{ entry.position }} with <a href="{{ entry.supervisorUrl }}">{{ entry.supervisor }}</a>
+            <p>{{ entry.summary }}</p>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+{% endif %}

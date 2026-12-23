@@ -1,6 +1,6 @@
 <header>
   <!-- Nav Bar -->
-  <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
+  <nav id="navbar" class="navbar navbar-light navbar-expand-md {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
       {% if page.permalink != '/' %}
         <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
@@ -100,7 +100,11 @@
               {% else %}
                 {% assign parent_link = p.permalink | remove: 'index.html' %}
                 <li class="nav-item {% if page.url contains parent_link %}active{% endif %}">
-                  {%- if p.permalink contains '://' -%}
+                  {%- if p.cv_pdf contains '://' -%}
+                    {%- assign url = p.cv_pdf -%}
+                  {%- elsif p.cv_pdf -%}
+                    {%- assign url = p.cv_pdf | prepend: '/assets/pdf/' | bust_file_cache -%}
+                  {%- elsif p.permalink contains '://' -%}
                     {%- assign url = p.permalink -%}
                   {%- elsif p.permalink contains '/blog/' -%}
                     {%- assign url = '/blog/' -%}
@@ -113,6 +117,14 @@
                       <span class="sr-only">(current)</span>
                     {% endif %}
                   </a>
+                </li>
+              {% endif %}
+              {% if p.permalink == '/publications/' %}
+                <li class="nav-item">
+                  <a class="nav-link section-link" href="{{ '/' | relative_url }}#education">education</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link section-link" href="{{ '/' | relative_url }}#experience">experience</a>
                 </li>
               {% endif %}
             {% endif %}
